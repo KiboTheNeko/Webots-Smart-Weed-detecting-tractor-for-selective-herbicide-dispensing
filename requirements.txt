@@ -1,0 +1,11 @@
+# Core machine learning dependencies
+# PyTorch: 2.9.0 supports CUDA 7.0+ (not compatible with GTX 1060 sm_61)
+# For GTX 1060, run in CPU mode or use pytorch <2.0
+# Docker container can use newer PyTorch with CUDA 12.x for modern GPUs
+torch==2.9.0
+opencv-python-headless
+numpy>=1.24
+
+# Note: GPU support depends on device compute capability
+# Current host (GTX 1060, sm_61) runs in CPU mode
+# Adjust PyTorch version or use Docker for your target hardware

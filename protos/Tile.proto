@@ -1,0 +1,34 @@
+#VRML_SIM R2025a utf8
+
+PROTO Tile [
+  field SFVec3f translation 0 0 0
+  field SFString label "soil"
+  field MFString textureUrl ["../textures/soil/19.jpg"]
+]
+{
+  Solid {
+    translation IS translation
+    name IS label
+
+    children [
+      Shape {
+        appearance Appearance {
+          texture ImageTexture {
+            url IS textureUrl
+          }
+        }
+        geometry Box {
+          size 0.5 0.5 0.02
+        }
+      }
+    ]
+
+    boundingObject Box {
+      size 0.5 0.5 0.02
+    }
+
+    physics Physics {
+      mass 0.3   # light, avoids physics overload
+    }
+  }
+}

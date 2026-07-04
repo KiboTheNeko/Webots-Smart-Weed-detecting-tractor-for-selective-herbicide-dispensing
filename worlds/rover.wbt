@@ -1,0 +1,922 @@
+#VRML_SIM R2025a utf8
+
+IMPORTABLE EXTERNPROTO "../protos/Tile.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation 0.0727698916649185 0.6110066408871195 -0.7882737009814006 0.8764175007976005
+  position -6.049211941574805 7.858781572152832 5.903395404712929
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+DEF TRACTOR Robot {
+  translation 0.0013832590143489716 -0.004806902426865635 0.12156878897018225
+  rotation 0.19521403682715022 -0.9765264331117883 -0.09103628540101995 0.014933509464389988
+  children [
+    Receiver {
+      rotation 1 0 0 3.14159
+      channel 1
+    }
+    Camera {
+      translation 3.67321e-08 0 -6.74634e-14
+      rotation 0 1 0 1.5708
+      name "cam"
+      recognitionColors [
+        0 0 0
+      ]
+      width 224
+      height 224
+    }
+    DEF nozzle_hinge HingeJoint {
+      jointParameters HingeJointParameters {
+        position -7.240239895778296e-13
+        anchor 0 -0.29 -0.01
+      }
+      device [
+        RotationalMotor {
+          name "nozzlemot"
+        }
+        PositionSensor {
+          name "nozzleps"
+        }
+      ]
+      endPoint Solid {
+        translation 0 -0.29 -0.01
+        rotation -0.23305496896971112 0.1366219274474404 0.9628186902938027 4.677520415323607e-13
+        children [
+          Pen {
+            translation 0.07 0 -0.08
+            name "penright"
+            radarCrossSection 1
+            inkColor 0 0.5 1
+            leadSize 0.1
+            write FALSE
+          }
+          Pen {
+            translation -0.06 0 -0.08
+            name "penleft"
+            radarCrossSection 1
+            inkColor 0 0.5 1
+            leadSize 0.1
+            write FALSE
+          }
+          Pen {
+            translation 0 0 -0.08
+            name "pencentre"
+            radarCrossSection 1
+            inkColor 0 0.5 1
+            leadSize 0.1
+            write FALSE
+          }
+          DEF noizzle Shape {
+            geometry Box {
+              size 0.18 0.01 0.03
+            }
+          }
+        ]
+        name "solid(1)"
+        boundingObject USE noizzle
+        physics Physics {
+        }
+        linearVelocity -2.186296613161305e-05 -4.2156341216842395e-06 -1.119674051187337e-06
+        angularVelocity 2.2507363102884924e-05 -1.0320514136593694e-05 -7.354393365479838e-05
+      }
+    }
+    DEF Body Solid {
+      translation 0 0 0.02
+      children [
+        DEF fl_axle Solid {
+          translation -0.26 0.283463 -0.0765116
+          rotation 1 0 0 0.261803
+          children [
+            HingeJoint {
+              jointParameters HingeJointParameters {
+                position 1.4495463515107846e-05
+                anchor 0 0 -0.07
+              }
+              device [
+                RotationalMotor {
+                  name "flm"
+                }
+                PositionSensor {
+                  name "flps"
+                }
+              ]
+              endPoint Solid {
+                translation -3.05886e-08 -8.144370030138889e-13 -0.06999999999992325
+                rotation 7.247739147202141e-06 -0.9999999999474702 -7.247731757300109e-06 1.570795307232116
+                children [
+                  DEF b2flWheel Shape {
+                    appearance PBRAppearance {
+                      baseColor 1 0.4 0.3
+                      roughness 1
+                      metalness 0
+                    }
+                    geometry Cylinder {
+                      height 0.03
+                      radius 0.05
+                    }
+                  }
+                ]
+                name "B2FLWheel"
+                boundingObject USE b2flWheel
+                physics Physics {
+                }
+                linearVelocity 3.5400651983300566e-05 1.0828190148032745e-05 9.502181039274781e-06
+                angularVelocity 2.9774939862545866e-05 -1.0955225176244722e-05 -7.344361319470391e-05
+              }
+            }
+            DEF b2flAxle Shape {
+              geometry Box {
+                size 0.02 0.02 0.2
+              }
+            }
+          ]
+          name "solid(2)"
+          boundingObject USE b2flAxle
+          physics Physics {
+          }
+        }
+        DEF bl_axle Solid {
+          translation -0.26 -0.287484 -0.0768856
+          rotation 1 0 0 -0.261795307179586
+          children [
+            DEF B2RL HingeJoint {
+              jointParameters HingeJointParameters {
+                position -8.274420065568222e-06
+                anchor 0 0 -0.07
+              }
+              device [
+                PositionSensor {
+                  name "blps"
+                }
+                RotationalMotor {
+                  name "blm"
+                }
+              ]
+              endPoint Solid {
+                translation -0.030000000000000034 -4.3932896948088785e-14 -0.06999999999994232
+                rotation -4.137214251101743e-06 -0.9999999999828834 4.137210032736898e-06 1.5707953071967027
+                children [
+                  DEF b2blWheel Shape {
+                    appearance PBRAppearance {
+                      baseColor 1 0.4 0.3
+                      roughness 1
+                      metalness 0
+                    }
+                    geometry Cylinder {
+                      height 0.03
+                      radius 0.05
+                    }
+                  }
+                ]
+                name "solid(8)"
+                boundingObject USE b2blWheel
+                physics Physics {
+                }
+                linearVelocity -1.6178497442426145e-05 1.6777491721948172e-05 -4.326071586179574e-06
+                angularVelocity 2.228946057785256e-05 -1.0596438209637552e-05 -7.34625842421358e-05
+              }
+            }
+            DEF blaxle Shape {
+              geometry Box {
+                size 0.02 0.02 0.2
+              }
+            }
+          ]
+          boundingObject USE blaxle
+          physics Physics {
+          }
+        }
+        DEF fr_axle Solid {
+          translation 0.26 0.302781 -0.0713353
+          rotation 1 0 0 0.261803
+          children [
+            DEF B2fr HingeJoint {
+              jointParameters HingeJointParameters {
+                position 1.1829496981536175e-05
+                anchor 0 0 -0.08
+              }
+              device [
+                RotationalMotor {
+                  name "frm"
+                }
+                PositionSensor {
+                  name "frps"
+                }
+              ]
+              endPoint Solid {
+                translation -4.07848e-08 4.785092937218092e-14 -0.08000000000011487
+                rotation 5.914754521401331e-06 -0.9999999999650158 -5.914748490630138e-06 1.5707953072145704
+                children [
+                  DEF b2frWheel Shape {
+                    appearance PBRAppearance {
+                      baseColor 1 0.4 0.3
+                      roughness 1
+                      metalness 0
+                    }
+                    geometry Cylinder {
+                      height 0.03
+                      radius 0.05
+                    }
+                  }
+                ]
+                name "solid(6)"
+                boundingObject USE b2frWheel
+                physics Physics {
+                }
+                linearVelocity 1.992571905318956e-05 -2.8783080527603095e-05 1.5422204147020126e-05
+                angularVelocity 2.0729088791617025e-05 -1.0095001708996047e-05 -7.357925110166872e-05
+              }
+            }
+            DEF b2frAxle Shape {
+              geometry Box {
+                size 0.02 0.02 0.2
+              }
+            }
+          ]
+          name "solid(5)"
+          boundingObject USE b2frAxle
+          physics Physics {
+          }
+        }
+        DEF br_axle Solid {
+          translation 0.26 -0.297143 -0.0742974
+          rotation 1 0 0 -0.261795307179586
+          children [
+            DEF B2br HingeJoint {
+              jointParameters HingeJointParameters {
+                position -3.283191596192836e-05
+                anchor 0 0 -0.08
+              }
+              device [
+                PositionSensor {
+                  name "brps"
+                }
+                RotationalMotor {
+                  name "brm"
+                }
+              ]
+              endPoint Solid {
+                translation -4.0784799999999993e-08 6.111126571319848e-14 -0.0800000000000555
+                rotation -1.641597471598558e-05 -0.999999999730516 1.641595797793645e-05 1.5707953074490701
+                children [
+                  DEF b2brWheel Shape {
+                    appearance PBRAppearance {
+                      baseColor 1 0.4 0.3
+                      roughness 1
+                      metalness 0
+                    }
+                    geometry Cylinder {
+                      height 0.03
+                      radius 0.05
+                    }
+                  }
+                ]
+                name "solid(7)"
+                boundingObject USE b2brWheel
+                physics Physics {
+                }
+                linearVelocity -3.6256111565380286e-05 -3.6318834787304222e-06 9.58375852709807e-07
+                angularVelocity 1.5609843983789773e-05 -9.632986827873705e-06 -7.364960742179271e-05
+              }
+            }
+            DEF axle Shape {
+              geometry Box {
+                size 0.02 0.02 0.2
+              }
+            }
+          ]
+          name "solid(1)"
+          boundingObject USE axle
+          physics Physics {
+          }
+        }
+        DEF body Shape {
+          appearance PBRAppearance {
+            baseColor 0 0 1
+          }
+          geometry Box {
+            size 0.5 0.6 0.05
+          }
+        }
+      ]
+      boundingObject USE body
+      physics Physics {
+      }
+    }
+  ]
+  name "TRACTOR"
+  boundingObject USE body
+  physics Physics {
+  }
+  controller "tractor_collector"
+  linearVelocity -7.454150990199496e-07 -4.6796093000411915e-06 5.405960836539196e-06
+  angularVelocity 2.2507367606479856e-05 -1.032051414641256e-05 -7.354393424348316e-05
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  translation 0 0 -0.0673247
+  rotation 0 0 1 0.00654498
+  floorSize 10 10
+}
+DEF FIELD_GEN Robot {
+  children [
+    Emitter {
+      channel 1
+    }
+  ]
+  name "FIELD_GEN"
+  controller "field_generator"
+  supervisor TRUE
+}
+Tile {
+  hidden linearVelocity_0 2.852752854683634e-09 -1.1830675268740266e-05 1.2260555921746648e-06
+  hidden angularVelocity_0 -2.437064589257423e-06 2.9854311509788783e-07 -2.3618241110374535e-05
+  translation -0.7500541952195582 -4.250895663962062 -0.05744253638608248
+  label "weed"
+  textureUrl [
+    "../textures/weed/agri_0_980.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 2.628423291399109e-08 3.230532299814589e-06 2.8831422466642683e-06
+  hidden angularVelocity_0 7.56512003270958e-07 -4.3356662323069775e-08 2.3563599491085006e-05
+  translation -0.7510204187189183 -3.750458209922753 -0.05744291037742101
+  textureUrl [
+    "../textures/soil/999.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -8.48530949202712e-08 4.239304624450805e-06 3.1429386551925142e-06
+  hidden angularVelocity_0 1.257504431379979e-06 8.905159833622829e-07 -8.414271613794626e-06
+  translation -0.7504980416822559 -3.250460891348788 -0.05744264995489741
+  textureUrl [
+    "../textures/soil/99.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -5.632700627684987e-06 -6.671865385018035e-08 2.1652542853208467e-06
+  hidden angularVelocity_0 -3.3044739092712453e-06 2.85865489465879e-06 5.69257888016728e-06
+  translation -0.7499162802404807 -2.749898589500255 -0.05750747092804585
+  label "weed"
+  textureUrl [
+    "../textures/weed/agri_0_975.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -6.35822165747868e-06 8.855064614010645e-08 2.450983610486901e-06
+  hidden angularVelocity_0 5.0642867416670546e-06 -1.0113514721430138e-06 2.4448396509908905e-07
+  translation -0.7500054893015491 -2.2921415872391275 -0.046659641501649855
+  label "weed"
+  textureUrl [
+    "../textures/weed/agri_0_915.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -2.629241597270821e-07 -8.819220702322799e-07 3.54996374096125e-05
+  hidden angularVelocity_0 0.00012286880110241362 4.0591293127486876e-08 8.446583817929787e-07
+  translation -0.7696493662437567 -1.7369458306070173 -0.05751047722246691
+  label "crop"
+  textureUrl [
+    "../textures/crop/MAX_0795_38.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -1.149526990607622e-06 1.8579964326261041e-06 5.342317570712449e-05
+  hidden angularVelocity_0 -0.00016804593736065803 -9.68601528547551e-05 -8.4557620504104e-07
+  translation -0.7599752919742311 -1.2602876308092177 -0.04696519595948466
+  label "crop"
+  textureUrl [
+    "../textures/crop/MAX_0795_6.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -3.977822381305255e-06 4.0354214215877756e-07 1.0571040063837177e-05
+  hidden angularVelocity_0 -0.00010483183435993997 -8.962917928754005e-06 1.3285432198908636e-05
+  translation -0.7511387620210523 -0.7392156081887294 -0.04355029061892586
+  textureUrl [
+    "../textures/soil/96.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -1.1201267984506237e-05 7.992730296640739e-08 6.194110622806686e-06
+  hidden angularVelocity_0 5.300992736047669e-05 4.2922295406827325e-06 2.1484492229554984e-05
+  translation -0.7531688987677327 -0.3849188624235447 -0.05752581379601063
+  textureUrl [
+    "../textures/soil/99.png"
+  ]
+}
+Tile {
+  translation -0.753539 0.179584 -0.0574435
+  textureUrl [
+    "../textures/soil/979.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 3.016281627425451e-07 -1.3002724093518247e-05 8.115814890097711e-06
+  hidden angularVelocity_0 -9.875725354192073e-07 2.3855945925960104e-05 -2.620572752959226e-05
+  translation -0.7591909436142512 0.7494408290355752 -0.05744325455603633
+  label "crop"
+  textureUrl [
+    "../textures/crop/MAX_0795_32.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -9.068128181085046e-08 1.5040182874550059e-05 5.3621085190036896e-05
+  hidden angularVelocity_0 -0.00021441250225219186 -1.512431361156827e-06 2.57359637686466e-05
+  translation -0.7889875385732718 1.2497955794923605 -0.057449488950834966
+  label "crop"
+  textureUrl [
+    "../textures/crop/MAX_0793_12.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -1.0672989704082866e-07 1.4405800874339496e-05 6.955433714944421e-06
+  hidden angularVelocity_0 1.0455516598714816e-06 -8.586315534440306e-06 2.7199388367716704e-05
+  translation -0.7717770598081781 1.7508664757985009 -0.05744378772851973
+  textureUrl [
+    "../textures/soil/963.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -2.2376270972005824e-06 1.829362523674642e-06 -3.0373440809275585e-05
+  hidden angularVelocity_0 -2.8803774339196115e-05 0.00011539734864697473 4.89047348727611e-06
+  translation -0.7705259946299605 2.275691591785182 -0.0574946074566312
+  label "weed"
+  textureUrl [
+    "../textures/weed/agri_0_899.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 1.08110349037788e-05 -0.0007053190877791585 0.0006800148003188091
+  hidden angularVelocity_0 0.001785067602060275 0.0014418445236629358 0.00012596310037093667
+  translation -0.7724752458811577 2.7860125323965828 -0.04679997127484175
+  label "crop"
+  textureUrl [
+    "../textures/crop/MAX_0793_48.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 1.0354065002034704e-06 -0.0006590025824043567 0.00852926358743049
+  hidden angularVelocity_0 0.03415141210840642 0.0003036419724889048 -3.9478827590960765e-05
+  translation -0.7636126218521572 3.2487630679802555 -0.04840187658791151
+  textureUrl [
+    "../textures/soil/969.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 1.0526019152282103e-06 -0.000576504799196397 0.008547062862119967
+  hidden angularVelocity_0 0.03458209082849046 4.4220565231918975e-05 2.829714189798764e-05
+  translation -0.7733650885179658 3.7349229144978757 -0.04834847255531667
+  textureUrl [
+    "../textures/soil/939.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -5.020973494841992e-07 -3.670781212860203e-06 2.335224688006106e-05
+  hidden angularVelocity_0 3.6551378044254094e-05 0.00016322027255925243 -7.6046899800998956e-06
+  translation -0.7662620014466851 4.216468583381631 -0.05751194752250881
+  textureUrl [
+    "../textures/soil/880.png"
+  ]
+}
+Tile {
+  translation -0.24996531015393508 -4.250848595134737 -0.057523637612899706
+  label "crop"
+  textureUrl [
+    "../textures/crop/MAX_0078_34.png"
+  ]
+}
+Tile {
+  translation -0.24970731656374637 -3.8838664216299024 -0.04402429174403664
+  textureUrl [
+    "../textures/soil/998.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -5.514187529994293e-07 -1.0832964212094491e-05 2.894078111713346e-06
+  hidden angularVelocity_0 -5.605090513265842e-06 2.2471471884227643e-07 2.286122992765989e-05
+  translation -0.2500001950582874 -3.250330704520416 -0.05744348625244959
+  textureUrl [
+    "../textures/soil/973.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 2.929932927564494e-06 -4.96063531727368e-05 -8.083959973722206e-08
+  hidden angularVelocity_0 -9.671111324451426e-08 2.2069252924564744e-06 2.786320343852872e-06
+  translation -0.24996493643000794 -2.750090569017153 -0.057439772688987464
+  textureUrl [
+    "../textures/soil/87.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -2.0963535591770703e-06 -1.5563260035237893e-05 9.79624640583173e-07
+  hidden angularVelocity_0 -1.0686241389211902e-06 -2.5206311432521774e-06 3.307408381858473e-05
+  translation -0.24999130135230166 -2.2503134116181944 -0.057441330559530004
+  label "weed"
+  textureUrl [
+    "../textures/weed/agri_0_7756.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -8.53331826670136e-06 2.2483796732031484e-06 3.461402341223559e-06
+  hidden angularVelocity_0 -3.263407361841661e-06 1.040665933894684e-05 1.6843482600579922e-05
+  translation -0.24809832099646942 -1.7506504831149161 -0.057442749047599426
+  label "weed"
+  textureUrl [
+    "../textures/weed/agri_0_7588.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -2.1302473459910273e-07 0.00023858649599535546 2.8557204916063836e-06
+  hidden angularVelocity_0 -8.689754678895984e-06 1.8099906866657356e-06 -2.7177463139366773e-05
+  translation -0.25367487937458605 -1.25038341394861 -0.05744555807971704
+  textureUrl [
+    "../textures/soil/871.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -1.051261840671579e-07 5.70076160690853e-05 5.641275333736006e-06
+  hidden angularVelocity_0 2.443375945149877e-06 -1.6100697242313116e-05 -2.9040751735708936e-05
+  translation -0.25001385563055484 -0.7505608596593014 -0.057442193473594895
+  textureUrl [
+    "../textures/soil/794.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -6.0518425596490795e-05 9.861358167124005e-06 -5.341689749135033e-07
+  hidden angularVelocity_0 -1.9569152268056665e-05 1.0110382427865833e-05 -0.00018031492119479904
+  translation -0.2542301528694369 -0.2502601221602431 -0.06084350312846548
+  label "crop"
+  textureUrl [
+    "../textures/crop/MAX_0077_10.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -1.6320070467936434e-05 8.691840331522372e-05 3.1629578981077583e-06
+  hidden angularVelocity_0 2.150539778692062e-05 -5.2354706377057155e-05 0.00032432735044204974
+  translation -0.25018553861933995 0.25142591527596664 -0.06004752836120336
+  textureUrl [
+    "../textures/soil/703.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 1.3413493156001445e-07 1.1622480602122669e-05 4.730491555592835e-06
+  hidden angularVelocity_0 -1.2509627306420728e-05 1.4440336520897368e-05 2.2989435903633806e-05
+  translation -0.2529111266880207 0.7514363480020843 -0.05744296480032358
+  label "crop"
+  textureUrl [
+    "../textures/crop/MAX_0068_32.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 1.1302138445875207e-08 4.054583409101771e-06 1.9469204757172067e-06
+  hidden angularVelocity_0 -6.512275796036827e-07 2.1905320082019277e-06 7.978904353966487e-06
+  translation -0.2504333507640428 1.2513881874907093 -0.05744273215322707
+  textureUrl [
+    "../textures/soil/95.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 4.409697655156011e-06 -4.639133393396886e-06 8.366076719341263e-05
+  hidden angularVelocity_0 0.00023609820167875433 0.00017788586274247042 -8.984085512162727e-06
+  translation -0.25061637218712035 1.8066566057146038 -0.05750255891629709
+  textureUrl [
+    "../textures/soil/736.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 0.0011811230972944083 -0.000762446318796909 0.004792468364930425
+  hidden angularVelocity_0 0.09776012169898687 -0.06444216688261759 0.000600007937879046
+  translation -0.2831250428553631 2.2076044332703617 -0.03873328191550205
+  textureUrl [
+    "../textures/soil/736.png"
+  ]
+}
+Tile {
+  translation -0.25337926096386465 2.750060517547062 -0.057442651807245455
+  textureUrl [
+    "../textures/soil/822.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -0.00011117592245535476 -0.000154891938943892 0.005968236024328106
+  hidden angularVelocity_0 0.015487117889596409 -0.007608166722976959 -8.377016069859948e-05
+  translation -0.2503095873338396 3.2536086725822395 -0.058205558599411664
+  textureUrl [
+    "../textures/soil/819.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -5.012840132764769e-09 -9.128664473330645e-06 0.00010343938530627862
+  hidden angularVelocity_0 0.00038865364811449456 5.118581156146981e-06 3.2052847175254175e-07
+  translation -0.25579368509112826 3.7734522015734524 -0.04665568791648023
+  label "crop"
+  textureUrl [
+    "../textures/crop/MAX_0077_46.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -4.06363067997821e-08 -8.688377685988911e-08 -4.272893486113174e-06
+  hidden angularVelocity_0 6.141801778063356e-05 -5.635022423641899e-06 1.3172810357140034e-08
+  translation -0.25623289874823063 4.230536247261371 -0.057505817371966333
+  label "weed"
+  textureUrl [
+    "../textures/weed/agri_0_626.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -9.906214451079383e-06 -1.4249489410644857e-09 2.545222748959001e-06
+  hidden angularVelocity_0 8.501516239200296e-09 3.859514305238037e-06 1.9870897685612105e-05
+  translation 0.25041750067955326 -4.250871863191925 -0.05744267076250485
+  textureUrl [
+    "../textures/soil/951.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -8.6442079746026e-06 2.769519470775343e-07 2.8505062758673224e-06
+  hidden angularVelocity_0 -9.932176292064835e-07 5.096379735051186e-06 -1.685284354253668e-05
+  translation 0.2510380349935862 -3.7499444973878266 -0.05744267329047711
+  textureUrl [
+    "../textures/soil/525.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -4.796721062189113e-07 -3.786515700229624e-06 2.4847855210907712e-06
+  hidden angularVelocity_0 -2.8719669398522514e-05 1.7526474991133798e-06 9.630316494371464e-06
+  translation 0.2503058620065961 -3.2499030834743987 -0.057443221380246344
+  textureUrl [
+    "../textures/soil/73.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 2.927712823591241e-06 -5.290267267456603e-06 -1.9638576954150723e-06
+  hidden angularVelocity_0 2.024431679362793e-05 -4.739165423981661e-06 2.133447375018027e-08
+  translation 0.2500241668925909 -2.7499510309398905 -0.05744169022635631
+  textureUrl [
+    "../textures/soil/671.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -6.826042265354697e-08 1.0082518844806524e-05 1.1450489169343807e-06
+  hidden angularVelocity_0 -6.956440065394951e-07 2.616050698058246e-06 -2.585877028228574e-05
+  translation 0.250014519520299 -2.2500458659433407 -0.05744246953624786
+  textureUrl [
+    "../textures/soil/598.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -4.544145508390951e-06 -6.997478553917011e-06 9.782689399049575e-06
+  hidden angularVelocity_0 -6.569860726651785e-07 -5.798668470943788e-06 2.628387111143845e-06
+  translation 0.25197787057634324 -1.7495106342460385 -0.057473440166950183
+  label "crop"
+  textureUrl [
+    "../textures/crop/MAX_0032_29.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -1.2432776724409049e-08 2.313207847966699e-06 7.461470904483273e-07
+  hidden angularVelocity_0 6.7255887836185e-07 -2.285172742055295e-08 -1.8484646857593314e-06
+  translation 0.2500529550550531 -1.249632180899278 -0.05744260433042682
+  label "crop"
+  textureUrl [
+    "../textures/crop/MAX_0032_39.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 1.0968560596088158e-08 5.928057163740638e-06 2.481411363911927e-07
+  hidden angularVelocity_0 6.897958706342416e-07 1.6865279843012392e-07 1.1791600134652119e-05
+  translation 0.2523702049576418 -0.7490886580487861 -0.05744237450160355
+  textureUrl [
+    "../textures/soil/596.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 5.85756488910653e-05 -7.631405692151816e-05 6.644313838393146e-06
+  hidden angularVelocity_0 4.587574865200438e-05 3.747612732711374e-05 0.00023998052928903184
+  translation 0.24499743914766123 -0.244645775467771 -0.0615783753487277
+  textureUrl [
+    "../textures/soil/551.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 2.749441498679062e-05 -4.561626917996979e-05 7.511133655242475e-06
+  hidden angularVelocity_0 -7.15639602105722e-05 2.550431635354404e-05 -3.549960361370995e-05
+  translation 0.24961581437340982 0.24906746772822083 -0.052558824144149
+  label "weed"
+  textureUrl [
+    "../textures/weed/agri_0_4530.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 -2.1653440162279262e-06 5.472277781374639e-07 1.8557929246298955e-06
+  hidden angularVelocity_0 -1.5414622687644504e-05 2.491583506028285e-06 1.907050474312355e-05
+  translation 0.2502568263545818 0.750073537667631 -0.05744244405011661
+  textureUrl [
+    "../textures/soil/462.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 5.439156676538086e-09 1.0406423619713223e-07 2.892788452252641e-06
+  hidden angularVelocity_0 1.6590127389507958e-05 1.1909081344445708e-08 7.477519525124539e-06
+  translation 0.249864042300835 1.2499491258973094 -0.057442703467350906
+  textureUrl [
+    "../textures/soil/526.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 2.2376017834300786e-06 -3.6744485100973144e-08 6.110163441595549e-05
+  hidden angularVelocity_0 1.817056670021949e-05 0.00022618375067945634 -7.567275159816886e-07
+  translation 0.2503554782886629 1.74987958707933 -0.057450356392326755
+  label "weed"
+  textureUrl [
+    "../textures/weed/agri_0_4068.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 7.495854182750511e-06 0.00014463859853846884 0.00018852776562599809
+  hidden angularVelocity_0 3.910501661036907e-05 0.0007515688814562423 -2.911125332313609e-05
+  translation 0.2530059384952538 2.2533762060487175 -0.05746687899355795
+  label "weed"
+  textureUrl [
+    "../textures/weed/agri_0_4116.png"
+  ]
+}
+Tile {
+  translation 0.24879991283018646 2.7558399740034747 -0.05744255038536675
+  label "weed"
+  textureUrl [
+    "../textures/weed/agri_0_4337.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 0.0003657033798273638 -0.0006190850849539739 0.0030393693790114334
+  hidden angularVelocity_0 0.012450197849570728 0.0003278016318875609 0.0016211746363323832
+  translation 0.24976868839039804 3.2603940453589764 -0.04716719528813435
+  textureUrl [
+    "../textures/soil/448.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 5.13642246220539e-06 2.471456309857075e-06 5.0807272287111386e-05
+  hidden angularVelocity_0 -0.0003458257556983005 0.00012734114943858293 1.5242435147713053e-05
+  translation 0.24708095869886412 3.7232021159883093 -0.05751306222796056
+  textureUrl [
+    "../textures/soil/398.png"
+  ]
+}
+Tile {
+  translation 0.24917519350215045 4.248268698750991 -0.057443160541646575
+  label "crop"
+  textureUrl [
+    "../textures/crop/MAX_0028_15.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 1.0187103500859016e-05 -1.3058809530701393e-06 3.894229045897646e-06
+  hidden angularVelocity_0 1.0182529327524233e-05 -6.618724873509521e-06 -1.3332320322364647e-05
+  translation 0.7504224231628718 -4.250107022549586 -0.05753171316820812
+  label "crop"
+  textureUrl [
+    "../textures/crop/MAX_0027_8.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 2.1365534816162324e-05 -6.575351129948596e-08 4.59468526481525e-06
+  hidden angularVelocity_0 -2.2235793962731707e-05 -1.913278131022355e-06 3.054219545483439e-06
+  translation 0.7509266808160358 -3.917189508721759 -0.042672610113781276
+  textureUrl [
+    "../textures/soil/478.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 1.1522930930219407e-06 -2.615259894582778e-06 3.509223577111698e-06
+  hidden angularVelocity_0 -2.7931345024637175e-06 2.344180094213568e-06 7.490676957143668e-06
+  translation 0.7504747298728798 -3.2502461300452796 -0.0574429584008633
+  textureUrl [
+    "../textures/soil/42.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 1.3905887547906635e-06 1.5742635710995029e-06 2.0943406442105093e-06
+  hidden angularVelocity_0 4.0376337133083055e-06 4.699828850106153e-06 -5.763343286946551e-06
+  translation 0.7500146882917785 -2.7499877323945423 -0.0574430000211391
+  textureUrl [
+    "../textures/soil/265.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 2.401409011028958e-06 1.7594137771285527e-07 6.433611332568034e-08
+  hidden angularVelocity_0 -3.473332506411996e-07 -1.0444179887677493e-06 4.7714352221380704e-06
+  translation 0.7501014898479497 -2.250003823942524 -0.05744141224107781
+  textureUrl [
+    "../textures/soil/393.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 1.780987163018703e-05 2.6010514813286833e-07 5.453179238704327e-06
+  hidden angularVelocity_0 1.2308402658449563e-05 4.709101487544686e-07 1.543794471640331e-05
+  translation 0.7517824787094377 -1.7499432010744467 -0.05747888558471559
+  label "crop"
+  textureUrl [
+    "../textures/crop/MAX_0026_11.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 5.4617173356004875e-06 -3.8450224854417556e-07 6.672184343301524e-06
+  hidden angularVelocity_0 -2.2157499833041467e-05 6.521466042554571e-06 1.6014397726506507e-05
+  translation 0.7514894040869791 -1.289200905822644 -0.046668085635641336
+  textureUrl [
+    "../textures/soil/39.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 1.5713187611599013e-06 4.3137296349045806e-08 3.4556973983512763e-06
+  hidden angularVelocity_0 1.0952404259260298e-05 -2.8998230410901063e-06 -2.8386202091982076e-06
+  translation 0.7541552630853605 -0.748579624675506 -0.0575027780968774
+  label "crop"
+  textureUrl [
+    "../textures/crop/MAX_0027_34.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 4.884124999833262e-06 -2.2341086335031514e-07 4.112190204447567e-06
+  hidden angularVelocity_0 -1.5950025982982606e-05 4.1845897753085725e-07 2.014696928194807e-06
+  translation 0.7513874211150433 -0.24747351475455961 -0.04764255031284125
+  label "crop"
+  textureUrl [
+    "../textures/crop/MAX_0024_9.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 1.2050472130606949e-05 2.296843449774618e-07 8.421206930601481e-07
+  hidden angularVelocity_0 1.8178716322811211e-06 1.767735969822792e-06 2.165121997109341e-05
+  translation 0.7504160896829113 0.23052224481446984 -0.047092535629658774
+  textureUrl [
+    "../textures/soil/323.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 2.2019081820855447e-06 -8.202660633015076e-06 1.3161395724618313e-06
+  hidden angularVelocity_0 -3.3229420673388265e-06 -3.029711009739313e-07 1.0141816464071609e-05
+  translation 0.7504939114976713 0.7497061541267126 -0.05744251105113586
+  label "crop"
+  textureUrl [
+    "../textures/crop/MAX_0022_26.png"
+  ]
+}
+Tile {
+  hidden linearVelocity_0 2.619452968311009e-08 6.488030098736886e-06 1.1561335730429316e-06
+  hidden angularVelocity_0 4.933112788219358e-06 1.5537627243244326e-06 -2.3482379578913397e-06
+  translation 0.7518150833854342 1.2496344506940682 -0.057442483039212455
+  textureUrl [
+    "../textures/soil/264.png"
+  ]
+}
+Tile {
+  translation 0.7515474267162671 1.7500034938560185 -0.057442533494556164
+  textureUrl [
+    "../textures/soil/30.png"
+  ]
+}
+Tile {
+  translation 0.7584452254832796 2.250022600830929 -0.05744260972046512
+  textureUrl [
+    "../textures/soil/144.png"
+  ]
+}
+Tile {
+  translation 0.7507706179239894 2.75000126206343 -0.05744243074281245
+  label "weed"
+  textureUrl [
+    "../textures/weed/agri_0_1955.png"
+  ]
+}
+Tile {
+  translation 0.7501982567820493 3.24999983710075 -0.057442443881479746
+  label "crop"
+  textureUrl [
+    "../textures/crop/MAX_0009_40.png"
+  ]
+}
+Tile {
+  translation 0.749937224053196 3.7499915410025912 -0.05744270754508784
+  textureUrl [
+    "../textures/soil/140.png"
+  ]
+}
+Tile {
+  translation 0.7500127106309157 4.250000726361271 -0.05744240756231798
+  label "weed"
+  textureUrl [
+    "../textures/weed/agri_0_1018.png"
+  ]
+}

@@ -1,0 +1,31 @@
+2026-03-01 19:28:31 [INFO] Creating dummy model for testing...
+2026-03-01 19:28:31 [INFO] Testing export pipeline...
+2026-03-01 19:28:31 [INFO] Loading model from /home/kibo/Documents/WeBots/my_tractor_project/ml/models/test_model.pth
+2026-03-01 19:28:31 [INFO] Model loaded successfully
+2026-03-01 19:28:31 [INFO] Model architecture:
+SimpleModel(
+  (features): Sequential(
+    (0): Conv2d(3, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (1): ReLU()
+    (2): AdaptiveAvgPool2d(output_size=(1, 1))
+  )
+  (classifier): Linear(in_features=32, out_features=3, bias=True)
+)
+2026-03-01 19:28:31 [INFO] Dummy input shape: torch.Size([1, 3, 224, 224])
+2026-03-01 19:28:31 [INFO] Tracing model with torch.jit.trace...
+2026-03-01 19:28:31 [INFO] Model tracing completed
+2026-03-01 19:28:31 [INFO] Model exported to /home/kibo/Documents/WeBots/my_tractor_project/ml/models/test_model_scripted.pt
+2026-03-01 19:28:31 [INFO] Verifying exported model...
+2026-03-01 19:28:31 [INFO] Verification successful. Output shape: torch.Size([1, 3])
+2026-03-01 19:28:31 [INFO] Original model size: 0.01 MB
+2026-03-01 19:28:31 [INFO] TorchScript model size: 0.01 MB
+2026-03-01 19:28:31 [INFO] Size reduction: -76.1%
+2026-03-01 19:28:31 [INFO] TEST PASSED: Export pipeline works correctly
+2026-03-01 19:33:58 [INFO] ============================================================
+2026-03-01 19:33:58 [INFO] Starting model export to TorchScript
+2026-03-01 19:33:58 [INFO] ============================================================
+2026-03-01 19:33:58 [INFO] Model input:  /home/kibo/Documents/WeBots/my_tractor_project/ml/models/best_model.pth
+2026-03-01 19:33:58 [INFO] Model output: /home/kibo/Documents/WeBots/my_tractor_project/ml/models/model_scripted.pt
+2026-03-01 19:33:58 [INFO] Device:       cpu
+2026-03-01 19:33:58 [ERROR] Model file not found: /home/kibo/Documents/WeBots/my_tractor_project/ml/models/best_model.pth
+2026-03-01 19:33:58 [ERROR] Export failed

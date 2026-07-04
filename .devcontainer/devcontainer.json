@@ -1,0 +1,24 @@
+{
+    "name": "ML Webots DevContainer",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "args": {
+            "CUDA": "false"
+        }
+    },
+    "settings": {
+        "terminal.integrated.shell.linux": "/bin/bash",
+        "python.pythonPath": "/usr/local/bin/python"
+    },
+    "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+    ],
+    "remoteUser": "devuser",
+    "workspaceFolder": "/home/devuser/workspace",
+    "postCreateCommand": "python --version && pip list",
+    "mounts": [
+        "source=${localWorkspaceFolder},target=/home/devuser/workspace,type=bind,consistency=cached"
+    ],
+    "containerUser": "devuser"
+}

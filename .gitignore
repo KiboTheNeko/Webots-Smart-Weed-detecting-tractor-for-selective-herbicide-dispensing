@@ -1,0 +1,47 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+.venv/
+ENV/
+
+# --- Webots ---
+# Webots cache and local project preferences
+.*.wbproj
+.*.cache
+*.bak
+
+# --- Machine Learning Dataset ---
+# Exclude the 953MB dataset of images
+ml/dataset/
+dataset/
+
+# --- OS/IDE ---
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
