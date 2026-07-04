@@ -1,4 +1,10 @@
-# Lightweight ML DevContainer for Webots
+# Webots Smart Weed detecting tractor for selective herbicide dispensing
+
+[![Watch the demonstration video](https://img.shields.io/badge/YouTube-Project%20Demonstration-red?style=for-the-badge&logo=youtube)](https://youtu.be/GySBZIrGHw0)
+
+**Project Demonstration Video:** [Watch on YouTube](https://youtu.be/GySBZIrGHw0)
+
+---
 
 This repository extension provides a minimal development container tailored for a simple
 PyTorch-based classification pipeline (MobileNetV3-small) that integrates with Webots.
